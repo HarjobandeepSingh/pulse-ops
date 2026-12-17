@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="color-scheme" content="only light" />
+    <meta name="theme-color" content="#f7f8f7" />
+    <meta name="darkreader-lock" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pulse | Service overview</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <b
+          ><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="16" fill="#79f99b" />
+            <path
+              d="M4 17h6l4-10 5 18 3-8h6"
+              fill="none"
+              stroke="black"
+              stroke-width="2.6"
+              stroke-linejoin="round"
+            /></svg
+          >Pulse</b
+        ><span>Operations</span><button id="quality">Data quality</button>
+      </nav>
+    </header>
+    <main>
+      <div id="load" role="status">Loading service data…</div>
+      <div id="app" hidden>
+        <div class="overview">
+          <section class="toolbar">
+            <div>
+              <small id="asof"></small>
+              <h1>Service overview</h1>
+            </div>
+            <div class="filters">
+              <select id="service" aria-label="Service"></select>
+              <button id="period" aria-haspopup="dialog"></button>
+            </div>
+          </section>
+          <section id="insight" aria-live="polite"></section>
+        </div>
+        <section id="cards" aria-label="Select chart metric"></section>
+        <section class="panel">
+          <div class="heading">
+            <h2 id="metric"></h2>
+            <div class="legend">
+              <span>Selected</span><span id="prior">Previous period</span>
+            </div>
+          </div>
+          <div id="chart"></div>
+          <div id="coverage"></div>
+        </section>
+        <section class="panel table">
+          <div class="heading">
+            <h2>Service health</h2>
+            <input
+              type="search"
+              id="query"
+              placeholder="Search services"
+              aria-label="Search table by service or region"
+            />
+          </div>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr id="columns"></tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <footer>
+            Δ compares error rates in percentage points. Latency is the median
+            of available daily P95s.
+          </footer>
+        </section>
+      </div>
+    </main>
+    <dialog id="range">
+      <form id="dates">
+        <h2>Date range</h2>
+        <div id="presets">
+          <button type="button" value="7">Last 7 days</button
+          ><button type="button" value="14">Last 14 days</button
+          ><button type="button" value="30">All 30 days</button>
+        </div>
+        <label>From<input type="date" required id="start" /></label
+        ><label>To<input type="date" required id="end" /></label>
+        <div class="actions">
+          <button type="button" id="cancel">Cancel</button
+          ><button class="primary">Apply dates</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="audit">
+      <div class="heading">
+        <h2>Data quality</h2>
+        <button id="close">Close</button>
+      </div>
+      <p id="scope"></p>
+      <div id="issues"></div>
+    </dialog>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

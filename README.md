@@ -9,7 +9,7 @@ With Node.js 20 or newer, run `node server.js` in this folder and open http://lo
 ## Review in a minute
 
 1. The latest seven days show 10,454,127 requests, 62,655 errors and $3,974.71 in spend. Select a metric to change the chart.
-2. Click **View search** to isolate its 42,156 errors. Change the period to 30 days and select Spend to see the missing cost.
+2. Click **View investigation** to isolate its 42,156 errors. Change the period to 30 days and select Spend to see the missing cost.
 3. Select web-gateway for Oct 19 alone. Missing data shows as unavailable. Open Data quality to inspect the source issues. The search box narrows the table only.
 
 ## How it works
